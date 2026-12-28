@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA ATM</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="atm-container">
+
+        <header>
+            <h1>🏦 NOVA ATM</h1>
+            <button id="vaultBtn" title="Open Vault">🔑</button>
+        </header>
+
+        <section class="balance-card">
+            <p>Available ATM Balance</p>
+            <h2 id="balance">₹0</h2>
+            <span>● ATM Operational</span>
+        </section>
+
+        <section class="inventory-section">
+            <h2>Cash Inventory</h2>
+            <div id="inventory"></div>
+        </section>
+
+        <section class="transaction-section">
+            <h2>Withdraw Cash</h2>
+
+            <input
+                type="number"
+                id="amount"
+                placeholder="Enter amount"
+            >
+
+            
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="passcode"
+                    placeholder="Enter passcode"
+                >
+
+                <button type="button" id="togglePassword" aria-label="Show passcode">
+                    👁️
+                </button>
+            </div>
+
+
+            <button id="withdrawBtn">
+                Withdraw
+            </button>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="history-section">
+            <h2>Transaction History</h2>
+            <div id="history">
+                <p>No transactions yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
