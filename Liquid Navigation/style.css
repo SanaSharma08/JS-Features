@@ -1,0 +1,257 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #858a91;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 25px;
+    text-align: center;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 9vw, 58px);
+    line-height: 1.1;
+    color: #171522;
+    margin-bottom: 75px;
+}
+
+/* Navigation container */
+
+.navigation {
+    position: relative;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    isolation: isolate;
+}
+
+/* Dynamic SVG navigation shape */
+
+.nav-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: visible;
+}
+
+.nav-background path {
+    fill: #10101d;
+}
+
+/* Navigation items */
+
+.nav-item {
+    position: relative;
+    z-index: 2;
+    width: 20%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nav-item svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: opacity .2s ease;
+}
+
+.nav-item.active svg {
+    opacity: 0;
+}
+
+/* Labels */
+
+.nav-label {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    font-size: 11px;
+    opacity: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+}
+
+.nav-item.active .nav-label {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Liquid bubble */
+
+.bubble {
+    position: absolute;
+    z-index: 3;
+    top: -23px;
+    left: 10%;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    color: #171522;
+    border: 3px solid #858A91;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateX(-50%);
+    pointer-events: none;
+    will-change: left, transform;
+
+    transition:
+        left .48s cubic-bezier(.22, .75, .35, 1);
+}
+
+/* Bubble icon */
+
+.bubble-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Liquid trails */
+
+.bubble::before,
+.bubble::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 17px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.8);
+    filter: blur(2px);
+    opacity: 0;
+    transform: translateY(-50%) scaleX(.3);
+}
+
+.bubble::before {
+    z-index: -1;
+}
+
+.bubble::after {
+    z-index: -2;
+    width: 12px;
+    height: 7px;
+}
+
+/* Moving right: trails behind on left */
+
+.bubble.move-right::before {
+    left: -10px;
+    animation: trailRight .45s ease-out;
+}
+
+.bubble.move-right::after {
+    left: -19px;
+    animation: trailRight .5s ease-out;
+}
+
+/* Moving left: trails behind on right */
+
+.bubble.move-left::before {
+    right: -10px;
+    animation: trailLeft .45s ease-out;
+}
+
+.bubble.move-left::after {
+    right: -19px;
+    animation: trailLeft .5s ease-out;
+}
+
+@keyframes trailRight {
+    0% {
+        opacity: .8;
+        transform: translateY(-50%) scaleX(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50%) scaleX(.2);
+    }
+}
+
+@keyframes trailLeft {
+    0% {
+        opacity: .8;
+        transform: translateY(-50%) scaleX(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50%) scaleX(.2);
+    }
+}
+
+/* Stretch and contract */
+
+.bubble.stretch-right {
+    animation: stretchRight .48s ease-out;
+}
+
+.bubble.stretch-left {
+    animation: stretchLeft .48s ease-out;
+}
+
+@keyframes stretchRight {
+    0%   { transform: translateX(-50%) scale(1); }
+    25%  { transform: translateX(-50%) scale(1.35, .82); }
+    65%  { transform: translateX(-50%) scale(.92, 1.08); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+@keyframes stretchLeft {
+    0%   { transform: translateX(-50%) scale(1); }
+    25%  { transform: translateX(-50%) scale(1.35, .82); }
+    65%  { transform: translateX(-50%) scale(.92, 1.08); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+.selection {
+    margin-top: 55px;
+    color: #252331;
+    font-size: 14px;
+}
+
+#selectedPage {
+    font-weight: bold;
+}
+
+@media (max-width: 400px) {
+    .container {
+        padding: 15px;
+    }
+}
